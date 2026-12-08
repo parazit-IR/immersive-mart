@@ -1,0 +1,285 @@
+{
+  "config": {
+    "argv": [
+      "/home/jalalkamali/.nvm/versions/node/v22.23.4/bin/node",
+      "/home/jalalkamali/projects/immersive-mart/node_modules/.bin/playwright",
+      "test",
+      "tests/e2e/smoke_storefront.spec.ts"
+    ],
+    "configFile": "/home/jalalkamali/projects/immersive-mart/playwright.config.ts",
+    "rootDir": "/home/jalalkamali/projects/immersive-mart/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/jalalkamali/projects/immersive-mart/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/jalalkamali/projects/immersive-mart/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/jalalkamali/projects/immersive-mart/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/jalalkamali/projects/immersive-mart/tests",
+        "snapshotDir": "/home/jalalkamali/projects/immersive-mart/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "executablePath": "/home/jalalkamali/.cache/puppeteer/chrome-headless-shell/linux-156.0.8078.47/chrome-headless-shell-linux64/chrome-headless-shell",
+            "env": {
+              "PROFILEHOME": "",
+              "LESSOPEN": "| /usr/bin/lesspipe %s",
+              "HTTPS_PROXY": "http://127.0.0.1:8118",
+              "LANGUAGE": "en_US",
+              "USER": "jalalkamali",
+              "ANTIGRAVITY_SOURCE_METADATA": "{\"tool\":{\"conversationId\":\"27200621-b5b1-4552-8967-9091e346791e\", \"stepIndex\":227, \"toolCall\":{\"id\":\"call_9715432225663546739\", \"name\":\"run_command\", \"argumentsJson\":\"{\\\"CommandLine\\\":\\\"npm run build \\\\u0026\\\\u0026 bash -c 'npx --workspace=@immersive-mart/web vite preview --host 127.0.0.1 --port 4173 \\\\u003e/tmp/im-vite-preview.log 2\\\\u003e\\\\u00261 \\\\u0026 PID=$!; trap \\\\\\\"kill $PID 2\\\\u003e/dev/null || true\\\\\\\" EXIT; for i in $(seq 1 30); do curl -sf http://127.0.0.1:4173 \\\\u003e/dev/null \\\\u0026\\\\u0026 break; sleep 0.5; done; npx playwright test tests/e2e/smoke_storefront.spec.ts'\\\",\\\"NotificationTimeoutSeconds\\\":90,\\\"WaitMsBeforeAsync\\\":10000,\\\"toolSummary\\\":\\\"Rebuild frontend and run Playwright 3D storefront smoke test\\\"}\"}}, \"conversationId\":\"27200621-b5b1-4552-8967-9091e346791e\", \"stepIndex\":227, \"rootConversationId\":\"27200621-b5b1-4552-8967-9091e346791e\", \"contentKind\":\"CONTENT_KIND_CONVERSATION\"}",
+              "LC_TIME": "en_US.UTF-8",
+              "npm_config_user_agent": "npm/10.9.9 node/v22.23.4 linux x64 workspaces/false",
+              "GIT_EDITOR": "false",
+              "XDG_SESSION_TYPE": "x11",
+              "BUN_INSTALL": "/home/jalalkamali/.bun",
+              "npm_node_execpath": "/home/jalalkamali/.nvm/versions/node/v22.23.4/bin/node",
+              "ANTIGRAVITY_AGENTAPI_EXE": "/home/jalalkamali/.local/bin/agy",
+              "KONSOLE_VERSION": "230805",
+              "SHLVL": "2",
+              "npm_config_noproxy": "",
+              "HOME": "/home/jalalkamali",
+              "OLDPWD": "/home/jalalkamali",
+              "DESKTOP_SESSION": "cinnamon",
+              "NVM_BIN": "/home/jalalkamali/.nvm/versions/node/v22.23.4/bin",
+              "npm_package_json": "/home/jalalkamali/projects/immersive-mart/package.json",
+              "NVM_INC": "/home/jalalkamali/.nvm/versions/node/v22.23.4/include/node",
+              "SHELL_SESSION_ID": "7b88d1dbdb91465ab38b3d31efbe569c",
+              "GTK_MODULES": "gail:atk-bridge",
+              "XDG_SEAT_PATH": "/org/freedesktop/DisplayManager/Seat0",
+              "PAGER": "cat",
+              "LC_MONETARY": "fa_IR.UTF-8",
+              "KONSOLE_DBUS_SESSION": "/Sessions/11",
+              "MANAGERPID": "1649",
+              "MAVEN_HOME": "/home/jalalkamali/.sdkman/candidates/maven/current",
+              "npm_config_userconfig": "/home/jalalkamali/.npmrc",
+              "npm_config_local_prefix": "/home/jalalkamali/projects/immersive-mart",
+              "DBUS_STARTER_BUS_TYPE": "session",
+              "SYSTEMD_EXEC_PID": "1675",
+              "GSM_SKIP_SSH_AGENT_WORKAROUND": "true",
+              "COLORTERM": "truecolor",
+              "ANTIGRAVITY_AGENT": "1",
+              "COLOR": "1",
+              "NVM_DIR": "/home/jalalkamali/.nvm",
+              "IM_CONFIG_PHASE": "1",
+              "https_proxy": "http://127.0.0.1:8118",
+              "GTK_IM_MODULE": "ibus",
+              "LOGNAME": "jalalkamali",
+              "WINDOWID": "0",
+              "SDKMAN_CANDIDATES_API": "https://api.sdkman.io/2",
+              "http_proxy": "http://127.0.0.1:8118",
+              "_": "/home/jalalkamali/.nvm/versions/node/v22.23.4/bin/npx",
+              "npm_config_prefix": "/home/jalalkamali/.nvm/versions/node/v22.23.4",
+              "npm_config_npm_version": "10.9.9",
+              "MEMORY_PRESSURE_WATCH": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/dbus.service/memory.pressure",
+              "XDG_SESSION_CLASS": "user",
+              "COLORFGBG": "15;0",
+              "TERM": "dumb",
+              "npm_config_cache": "/home/jalalkamali/.npm",
+              "GNOME_DESKTOP_SESSION_ID": "this-is-deprecated",
+              "ANTIGRAVITY_APP_DATA_DIR": "/home/jalalkamali/.gemini/antigravity-cli",
+              "ANTIGRAVITY_LS_VERSION": "cli-1.5.26",
+              "npm_config_node_gyp": "/home/jalalkamali/.nvm/versions/node/v22.23.4/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js",
+              "PATH": "/home/jalalkamali/projects/immersive-mart/node_modules/.bin:/home/jalalkamali/projects/immersive-mart/node_modules/.bin:/home/jalalkamali/projects/node_modules/.bin:/home/jalalkamali/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/home/jalalkamali/.nvm/versions/node/v22.23.4/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/home/jalalkamali/.gemini/antigravity-cli/bin:/home/jalalkamali/.local/bin:/home/jalalkamali/.bun/bin:/home/jalalkamali/.nvm/versions/node/v22.23.4/bin:/home/jalalkamali/.local/bin:/home/jalalkamali/.sdkman/candidates/maven/current/bin:/home/jalalkamali/.sdkman/candidates/java/current/bin:/home/jalalkamali/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/jalalkamali/.local/share/JetBrains/Toolbox/scripts",
+              "SESSION_MANAGER": "local/jalalkamali:@/tmp/.ICE-unix/1687,unix/jalalkamali:/tmp/.ICE-unix/1687",
+              "SDKMAN_CANDIDATES_DIR": "/home/jalalkamali/.sdkman/candidates",
+              "GDM_LANG": "en_US",
+              "PAPERSIZE": "a4",
+              "GTK3_MODULES": "xapp-gtk3-module",
+              "NODE": "/home/jalalkamali/.nvm/versions/node/v22.23.4/bin/node",
+              "npm_package_name": "immersive-mart",
+              "XDG_SESSION_PATH": "/org/freedesktop/DisplayManager/Session0",
+              "LC_ADDRESS": "fa_IR.UTF-8",
+              "SDKMAN_BROKER_API": "https://broker.sdkman.io",
+              "LANG": "en_US.UTF-8",
+              "XDG_CURRENT_DESKTOP": "X-Cinnamon",
+              "ANTIGRAVITY_CONVERSATION_ID": "27200621-b5b1-4552-8967-9091e346791e",
+              "LC_TELEPHONE": "fa_IR.UTF-8",
+              "XMODIFIERS": "@im=ibus",
+              "XDG_SESSION_DESKTOP": "cinnamon",
+              "XAUTHORITY": "/home/jalalkamali/.Xauthority",
+              "LS_COLORS": "rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:",
+              "SDKMAN_DIR": "/home/jalalkamali/.sdkman",
+              "SDKMAN_PLATFORM": "linuxx64",
+              "npm_lifecycle_script": "playwright",
+              "XDG_GREETER_DATA_DIR": "/var/lib/lightdm-data/jalalkamali",
+              "ANTIGRAVITY_PROJECT_ID": "default-cli-project",
+              "SHELL": "/bin/bash",
+              "ANTIGRAVITY_LS_ADDRESS": "localhost:37369",
+              "LC_NAME": "fa_IR.UTF-8",
+              "npm_package_version": "1.0.0",
+              "npm_lifecycle_event": "npx",
+              "QT_ACCESSIBILITY": "1",
+              "GDMSESSION": "cinnamon",
+              "LESSCLOSE": "/usr/bin/lesspipe %s %s",
+              "KONSOLE_DBUS_SERVICE": ":1.140",
+              "LC_MEASUREMENT": "fa_IR.UTF-8",
+              "LC_IDENTIFICATION": "fa_IR.UTF-8",
+              "GIT_PAGER": "cat",
+              "QT_IM_MODULE": "ibus",
+              "ANTIGRAVITY_TRAJECTORY_ID": "d69a948f-e623-4284-a21f-be487cd5a874",
+              "npm_config_globalconfig": "/home/jalalkamali/.nvm/versions/node/v22.23.4/etc/npmrc",
+              "npm_config_init_module": "/home/jalalkamali/.npm-init.js",
+              "JAVA_HOME": "/home/jalalkamali/.sdkman/candidates/java/current",
+              "PWD": "/home/jalalkamali/projects/immersive-mart",
+              "npm_execpath": "/home/jalalkamali/.nvm/versions/node/v22.23.4/lib/node_modules/npm/bin/npm-cli.js",
+              "XDG_CONFIG_DIRS": "/etc/xdg/xdg-cinnamon:/etc/xdg",
+              "CLUTTER_IM_MODULE": "ibus",
+              "NVM_CD_FLAGS": "",
+              "DBUS_STARTER_ADDRESS": "unix:path=/run/user/1000/bus,guid=83bf020e629f77e451e947166b168d4d",
+              "XDG_DATA_DIRS": "/usr/share/cinnamon:/home/jalalkamali/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share",
+              "npm_config_global_prefix": "/home/jalalkamali/.nvm/versions/node/v22.23.4",
+              "HTTP_PROXY": "http://127.0.0.1:8118",
+              "LC_NUMERIC": "fa_IR.UTF-8",
+              "npm_command": "exec",
+              "LC_PAPER": "fa_IR.UTF-8",
+              "QT_IM_MODULES": "wayland;ibus",
+              "MEMORY_PRESSURE_WRITE": "c29tZSAyMDAwMDAgMjAwMDAwMAA=",
+              "ANTIGRAVITY_CSRF_TOKEN": "5301b031-7a6d-4d20-aa1d-b2d315ff5bc0",
+              "INIT_CWD": "/home/jalalkamali/projects/immersive-mart",
+              "EDITOR": "vi",
+              "BROWSERSLIST_IGNORE_OLD_DATA": "true",
+              "XDG_CONFIG_HOME": "/tmp/pw-xdg-config",
+              "XDG_CACHE_HOME": "/tmp/pw-xdg-cache"
+            },
+            "args": [
+              "--no-sandbox",
+              "--disable-setuid-sandbox",
+              "--disable-crash-reporter",
+              "--enable-webgl",
+              "--ignore-gpu-blocklist",
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader",
+              "--window-size=1440,900"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": ".mission/reports/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "e2e/smoke_storefront.spec.ts",
+      "file": "e2e/smoke_storefront.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Phase 1-4 smoke: 3D supermarket loads, collision blocks walls, single/double click & cart sync work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:17:30.274Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9e6bf823d9651200f71-2a530ac5350cc89ecb3f",
+          "file": "e2e/smoke_storefront.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T14:17:29.810Z",
+    "duration": 23202.960000000003,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "immersive-mart",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@immersive-mart/web run dev",
+    "build": "npm --workspace=@immersive-mart/shared run build && npm --workspace=@immersive-mart/design-system run build && npm --workspace=@immersive-mart/three-engine run build && npm --workspace=@immersive-mart/web run build",
+    "typecheck": "npm --workspace=@immersive-mart/shared run typecheck && npm --workspace=@immersive-mart/design-system run typecheck && npm --workspace=@immersive-mart/three-engine run typecheck && npm --workspace=@immersive-mart/web run typecheck",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test tests/e2e",
+    "test:visual": "playwright test tests/visual",
+    "test:perf": "playwright test tests/performance"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "overrides": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

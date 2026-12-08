@@ -1,6 +1,6 @@
 {
   "project_id": "immersive-mart",
-  "updated_at": "2026-12-08T13:34:47.828340+00:00",
+  "updated_at": "2026-12-08T14:40:55.725160+00:00",
   "tasks": [
     {
       "task_id": "TASK-001",
@@ -77,20 +77,20 @@
       "dependencies": [
         "TASK-003"
       ],
-      "status": "READY",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "Root package.json workspaces install cleanly with React 18.3, Three.js 0.169, R3F 8.17, Drei 9.117, Zustand 5, Tailwind 3",
         "packages/shared implements DTOs and integer-cent money/discount math with passing Vitest tests"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (typecheck, Vitest 10/10, Vite build, Playwright WebGL smoke pass)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:34:47.828315+00:00"
+      "updated_at": "2026-12-08T14:20:07.983140+00:00"
     },
     {
       "task_id": "TASK-005",
@@ -100,20 +100,20 @@
       "dependencies": [
         "TASK-004"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "Vite dev/prod build and TypeScript typecheck succeed with zero errors",
         "Minimal 3D store canvas renders in headless Chromium with zero console errors"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (typecheck, Vitest 10/10, Vite build, Playwright WebGL smoke pass)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:20:08.158158+00:00"
     },
     {
       "task_id": "TASK-006",
@@ -123,7 +123,7 @@
       "dependencies": [
         "TASK-005"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "assets/references/VISUAL_REFERENCE_BOARD.md and color/lighting board created",
         "Procedural PBR textures (terrazzo, birch, metal, 36 product packaging labels) generated in assets/textures/",
@@ -131,14 +131,14 @@
         "assets/licenses/LICENSE_INVENTORY.json documents 100% licensed original assets"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (typecheck, Vitest 10/10, Vite build, Playwright WebGL smoke pass)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:20:08.305892+00:00"
     },
     {
       "task_id": "TASK-007",
@@ -148,19 +148,19 @@
       "dependencies": [
         "TASK-006"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "Entrance glass doors, cart corral, produce plaza, 4 gondola rows (5 navigable lanes), dairy refrigerators, glass freezers, 3 checkout lanes, signage & ceiling track lights built"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (typecheck, Vitest 10/10, Vite build, Playwright WebGL smoke pass)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:20:08.458081+00:00"
     },
     {
       "task_id": "TASK-008",
@@ -170,20 +170,20 @@
       "dependencies": [
         "TASK-007"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "WASD/Arrow movement, drag-look & Esc-releasable Pointer Lock, touch joystick, aisle quick-jump & reset position work",
         "StoreCollisionWorld blocks walking/clipping through walls, shelves, produce islands, refrigerators, freezers & checkouts (verified by Vitest)"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (typecheck, Vitest 10/10, Vite build, Playwright WebGL smoke pass)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:20:08.618407+00:00"
     },
     {
       "task_id": "TASK-009",
@@ -193,20 +193,20 @@
       "dependencies": [
         "TASK-008"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "36 distinct purchasable SKUs across 6 categories separated cleanly from ~1,100 visual shelf instances",
         "Readable shelf price rail labels rendered per SKU slot"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (typecheck, Vitest 10/10, Vite build, Playwright WebGL smoke pass)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:20:08.787062+00:00"
     },
     {
       "task_id": "TASK-010",
@@ -216,20 +216,20 @@
       "dependencies": [
         "TASK-009"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "Hover highlights only the single hovered product instance and shows name/price tooltip",
         "Single-click (220ms debounced) opens Product Detail Drawer with 360\u00b0 3D rotation viewer, ingredients, price, discount, stock, quantity selector & Add to Cart"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (typecheck, Vitest 10/10, Vite build, Playwright WebGL smoke pass)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:20:08.940115+00:00"
     },
     {
       "task_id": "TASK-011",
@@ -239,19 +239,19 @@
       "dependencies": [
         "TASK-010"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "Realistic metal trolley with basket, frame, handle & rotating casters tracks customer movement and spring-damped turning without obstructing view or clipping obstacles"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (typecheck, Vitest 10/10, Vite build, Playwright WebGL smoke pass)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:20:09.092181+00:00"
     },
     {
       "task_id": "TASK-012",
@@ -261,21 +261,21 @@
       "dependencies": [
         "TASK-011"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "Double-click adds exact quantity 1 without opening detail drawer and animates the actual 3D product mesh from shelf into trolley basket",
         "cartPacker.ts deterministically packs items with zero AABB overlap and overflow handling (verified by Vitest)",
         "Logical cart and physical trolley meshes stay strictly synchronized on add/increment/decrement/remove/clear"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (typecheck, Vitest 10/10, Vite build, Playwright WebGL smoke pass)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:20:09.243046+00:00"
     },
     {
       "task_id": "TASK-013",
@@ -285,20 +285,20 @@
       "dependencies": [
         "TASK-012"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "PostgreSQL 16 runs via Docker Compose and passes pg_isready",
         "Flyway V1 schema (constraints, indexes, optimistic lock) and V2 seed (6 categories, fixtures, 36 SKUs, inventory, shelf placements) apply cleanly"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (PostgreSQL 16 + Flyway V1/V2 + Spring Boot 4/4 integration tests + JAR packaged)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:40:55.111388+00:00"
     },
     {
       "task_id": "TASK-014",
@@ -308,20 +308,20 @@
       "dependencies": [
         "TASK-013"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "Catalog, categories, store-layout, inventory, persistent session cart, checkout, and order REST endpoints pass JUnit/Spring Boot integration tests against PostgreSQL",
         "OpenAPI 3.1 (/v3/api-docs) and Actuator (/actuator/health) verified"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (PostgreSQL 16 + Flyway V1/V2 + Spring Boot 4/4 integration tests + JAR packaged)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:40:55.262110+00:00"
     },
     {
       "task_id": "TASK-015",
@@ -331,19 +331,19 @@
       "dependencies": [
         "TASK-014"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "Frontend loads catalog/store layout from /api/v1/* and persists shopping cart across full page refreshes in PostgreSQL"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (PostgreSQL 16 + Flyway V1/V2 + Spring Boot 4/4 integration tests + JAR packaged)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:40:55.415261+00:00"
     },
     {
       "task_id": "TASK-016",
@@ -353,20 +353,20 @@
       "dependencies": [
         "TASK-015"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "PaymentGateway + SimulatedPaymentProvider implemented with Idempotency-Key deduplication, server-side BigDecimal pricing & atomic inventory deduction",
         "Frontend checkout validates customer/address/delivery method and renders persisted IM-2026-XXXXXX order confirmation"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (PostgreSQL 16 + Flyway V1/V2 + Spring Boot 4/4 integration tests + JAR packaged)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:40:55.568186+00:00"
     },
     {
       "task_id": "TASK-017",
@@ -376,20 +376,20 @@
       "dependencies": [
         "TASK-016"
       ],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "acceptance_criteria": [
         "Catalog search, category/price/availability filters, sorting, and 3D shelf waypoint locator work inside the store",
         "Spring Security ROLE_ADMIN protects /api/v1/admin/** and /admin UI manages products, pricing, inventory, shelf placements & orders"
       ],
       "modified_files": [],
-      "test_results": "Not run",
-      "review_results": "Pending",
+      "test_results": "PASS (PostgreSQL 16 + Flyway V1/V2 + Spring Boot 4/4 integration tests + JAR packaged)",
+      "review_results": "APPROVED",
       "git_commit": null,
       "remaining_issues": [],
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:40:55.725112+00:00"
     },
     {
       "task_id": "TASK-018",
@@ -399,7 +399,7 @@
       "dependencies": [
         "TASK-017"
       ],
-      "status": "PENDING",
+      "status": "READY",
       "acceptance_criteria": [
         "Low/Medium/High/Ultra graphics presets dynamically govern reflections, shadows, DPR, AO & subtle filmic Bloom"
       ],
@@ -411,7 +411,7 @@
       "retry_count": 0,
       "last_failure_reason": null,
       "next_retry_at": null,
-      "updated_at": "2026-12-08T13:32:31.167232+00:00"
+      "updated_at": "2026-12-08T14:40:55.725140+00:00"
     },
     {
       "task_id": "TASK-019",
