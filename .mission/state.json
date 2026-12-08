@@ -1,0 +1,150 @@
+{
+  "project_id": "immersive-mart",
+  "mission_status": "IN_PROGRESS",
+  "current_phase": 0,
+  "active_task": null,
+  "last_successful_checkpoint": "CP-PHASE-0",
+  "last_verified_git_revision": null,
+  "last_known_build_status": "NOT_RUN",
+  "test_results": {},
+  "next_execution_time": null,
+  "last_failure_reason": null,
+  "auto_continue": true,
+  "created_at": "2026-12-08T13:32:31.167232+00:00",
+  "updated_at": "2026-12-08T13:34:47.923910+00:00",
+  "task_dependencies": {
+    "TASK-001": [],
+    "TASK-002": [
+      "TASK-001"
+    ],
+    "TASK-003": [
+      "TASK-002"
+    ],
+    "TASK-004": [
+      "TASK-003"
+    ],
+    "TASK-005": [
+      "TASK-004"
+    ],
+    "TASK-006": [
+      "TASK-005"
+    ],
+    "TASK-007": [
+      "TASK-006"
+    ],
+    "TASK-008": [
+      "TASK-007"
+    ],
+    "TASK-009": [
+      "TASK-008"
+    ],
+    "TASK-010": [
+      "TASK-009"
+    ],
+    "TASK-011": [
+      "TASK-010"
+    ],
+    "TASK-012": [
+      "TASK-011"
+    ],
+    "TASK-013": [
+      "TASK-012"
+    ],
+    "TASK-014": [
+      "TASK-013"
+    ],
+    "TASK-015": [
+      "TASK-014"
+    ],
+    "TASK-016": [
+      "TASK-015"
+    ],
+    "TASK-017": [
+      "TASK-016"
+    ],
+    "TASK-018": [
+      "TASK-017"
+    ],
+    "TASK-019": [
+      "TASK-018"
+    ],
+    "TASK-020": [
+      "TASK-019"
+    ],
+    "TASK-021": [
+      "TASK-020"
+    ],
+    "TASK-022": [
+      "TASK-021"
+    ],
+    "TASK-023": [
+      "TASK-022"
+    ],
+    "TASK-024": [
+      "TASK-023"
+    ],
+    "TASK-025": [
+      "TASK-024"
+    ]
+  },
+  "completed_tasks": [
+    "TASK-001",
+    "TASK-002",
+    "TASK-003"
+  ],
+  "pending_tasks": [
+    "TASK-004",
+    "TASK-005",
+    "TASK-006",
+    "TASK-007",
+    "TASK-008",
+    "TASK-009",
+    "TASK-010",
+    "TASK-011",
+    "TASK-012",
+    "TASK-013",
+    "TASK-014",
+    "TASK-015",
+    "TASK-016",
+    "TASK-017",
+    "TASK-018",
+    "TASK-019",
+    "TASK-020",
+    "TASK-021",
+    "TASK-022",
+    "TASK-023",
+    "TASK-024",
+    "TASK-025"
+  ],
+  "failed_tasks": [],
+  "blocked_tasks": [],
+  "agent_assignments": {
+    "TASK-001": "devops-engineer",
+    "TASK-002": "master-orchestrator",
+    "TASK-003": "qa-engineer",
+    "TASK-004": "software-architect",
+    "TASK-005": "frontend-engineer",
+    "TASK-006": "environment-artist-3d",
+    "TASK-007": "environment-artist-3d",
+    "TASK-008": "frontend-engineer",
+    "TASK-009": "product-manager",
+    "TASK-010": "ui-ux-designer",
+    "TASK-011": "environment-artist-3d",
+    "TASK-012": "frontend-engineer",
+    "TASK-013": "database-engineer",
+    "TASK-014": "backend-engineer",
+    "TASK-015": "frontend-engineer",
+    "TASK-016": "backend-engineer",
+    "TASK-017": "frontend-engineer",
+    "TASK-018": "graphics-rendering-engineer",
+    "TASK-019": "qa-engineer",
+    "TASK-020": "qa-engineer",
+    "TASK-021": "security-engineer",
+    "TASK-022": "performance-engineer",
+    "TASK-023": "devops-engineer",
+    "TASK-024": "documentation-engineer",
+    "TASK-025": "release-manager"
+  },
+  "retry_counts": {},
+  "remaining_work": 22
+}

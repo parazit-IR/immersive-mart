@@ -1,0 +1,178 @@
+{
+  "agents": [
+    {
+      "name": "master-orchestrator",
+      "title": "Master Orchestrator",
+      "definition_path": ".agents/agents/master-orchestrator.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command",
+        "manage_task"
+      ]
+    },
+    {
+      "name": "product-manager",
+      "title": "Product Management Agent",
+      "definition_path": ".agents/agents/product-manager.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file"
+      ]
+    },
+    {
+      "name": "software-architect",
+      "title": "Software Architect Agent",
+      "definition_path": ".agents/agents/software-architect.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command"
+      ]
+    },
+    {
+      "name": "ui-ux-designer",
+      "title": "UI/UX Design Agent",
+      "definition_path": ".agents/agents/ui-ux-designer.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file"
+      ]
+    },
+    {
+      "name": "environment-artist-3d",
+      "title": "3D Environment Artist Agent",
+      "definition_path": ".agents/agents/environment-artist-3d.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command"
+      ]
+    },
+    {
+      "name": "graphics-rendering-engineer",
+      "title": "Graphics and Rendering Agent",
+      "definition_path": ".agents/agents/graphics-rendering-engineer.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command"
+      ]
+    },
+    {
+      "name": "frontend-engineer",
+      "title": "Frontend Engineering Agent",
+      "definition_path": ".agents/agents/frontend-engineer.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command",
+        "manage_task"
+      ]
+    },
+    {
+      "name": "backend-engineer",
+      "title": "Backend Engineering Agent",
+      "definition_path": ".agents/agents/backend-engineer.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command",
+        "manage_task"
+      ]
+    },
+    {
+      "name": "database-engineer",
+      "title": "Database Engineering Agent",
+      "definition_path": ".agents/agents/database-engineer.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command"
+      ]
+    },
+    {
+      "name": "qa-engineer",
+      "title": "QA Engineering Agent",
+      "definition_path": ".agents/agents/qa-engineer.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command",
+        "manage_task"
+      ]
+    },
+    {
+      "name": "code-reviewer",
+      "title": "Code Review Agent",
+      "definition_path": ".agents/agents/code-reviewer.md",
+      "tools": [
+        "read_file",
+        "run_command"
+      ]
+    },
+    {
+      "name": "security-engineer",
+      "title": "Security Agent",
+      "definition_path": ".agents/agents/security-engineer.md",
+      "tools": [
+        "read_file",
+        "run_command"
+      ]
+    },
+    {
+      "name": "performance-engineer",
+      "title": "Performance Engineering Agent",
+      "definition_path": ".agents/agents/performance-engineer.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command"
+      ]
+    },
+    {
+      "name": "devops-engineer",
+      "title": "DevOps Agent",
+      "definition_path": ".agents/agents/devops-engineer.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command",
+        "manage_task"
+      ]
+    },
+    {
+      "name": "documentation-engineer",
+      "title": "Documentation Agent",
+      "definition_path": ".agents/agents/documentation-engineer.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file"
+      ]
+    },
+    {
+      "name": "release-manager",
+      "title": "Release Manager Agent",
+      "definition_path": ".agents/agents/release-manager.md",
+      "tools": [
+        "read_file",
+        "edit_file",
+        "write_file",
+        "run_command"
+      ]
+    }
+  ]
+}

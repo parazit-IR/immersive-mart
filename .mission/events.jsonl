@@ -1,0 +1,12 @@
+{"event": "mission_initialized", "timestamp": "2026-12-08T13:32:31.167232+00:00", "task_count": 25}
+{"event": "hook_post_tool_use", "tool": "run_command", "summary": "echo hi", "error": null, "step_idx": null, "timestamp": "2026-12-08T13:32:31.494206+00:00"}
+{"event": "task_transition", "task_id": "TASK-001", "from": "READY", "to": "IN_PROGRESS", "agent": "devops-engineer", "git_commit": null, "failure_reason": null, "timestamp": "2026-12-08T13:34:47.169244+00:00"}
+{"event": "task_transition", "task_id": "TASK-001", "from": "IN_PROGRESS", "to": "VERIFIED", "agent": "devops-engineer", "git_commit": null, "failure_reason": null, "timestamp": "2026-12-08T13:34:47.250063+00:00"}
+{"event": "task_transition", "task_id": "TASK-001", "from": "VERIFIED", "to": "COMPLETED", "agent": "devops-engineer", "git_commit": null, "failure_reason": null, "timestamp": "2026-12-08T13:34:47.330036+00:00"}
+{"event": "task_transition", "task_id": "TASK-002", "from": "READY", "to": "IN_PROGRESS", "agent": "master-orchestrator", "git_commit": null, "failure_reason": null, "timestamp": "2026-12-08T13:34:47.418705+00:00"}
+{"event": "task_transition", "task_id": "TASK-002", "from": "IN_PROGRESS", "to": "VERIFIED", "agent": "master-orchestrator", "git_commit": null, "failure_reason": null, "timestamp": "2026-12-08T13:34:47.498603+00:00"}
+{"event": "task_transition", "task_id": "TASK-002", "from": "VERIFIED", "to": "COMPLETED", "agent": "master-orchestrator", "git_commit": null, "failure_reason": null, "timestamp": "2026-12-08T13:34:47.584814+00:00"}
+{"event": "task_transition", "task_id": "TASK-003", "from": "READY", "to": "IN_PROGRESS", "agent": "qa-engineer", "git_commit": null, "failure_reason": null, "timestamp": "2026-12-08T13:34:47.667810+00:00"}
+{"event": "task_transition", "task_id": "TASK-003", "from": "IN_PROGRESS", "to": "VERIFIED", "agent": "qa-engineer", "git_commit": null, "failure_reason": null, "timestamp": "2026-12-08T13:34:47.749598+00:00"}
+{"event": "task_transition", "task_id": "TASK-003", "from": "VERIFIED", "to": "COMPLETED", "agent": "qa-engineer", "git_commit": null, "failure_reason": null, "timestamp": "2026-12-08T13:34:47.832397+00:00"}
+{"event": "checkpoint_created", "checkpoint_id": "CP-PHASE-0", "reason": "Phase 0 complete: autonomous harness, native organization, and recovery verified", "git_revision": "UNCOMMITTED", "dirty_file_count": 12, "timestamp": "2026-12-08T13:34:47.925608+00:00"}

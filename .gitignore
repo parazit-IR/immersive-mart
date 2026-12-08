@@ -1,0 +1,44 @@
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+apps/backend/target/
+target/
+*.jar
+*.war
+*.class
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+
+# Runtime Logs, Locks & Caches
+*.log
+npm-debug.log*
+.mission/logs/*
+!.mission/logs/.gitkeep
+.mission/supervisor.lock
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+playwright-report/
+test-results/
+coverage/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/settings.json
+
+# Generated Release Archive (delivered cleanly alongside repo)
+# Keep immersive-mart-release.zip ignored by Git to avoid binary bloat in commits
+immersive-mart-release.zip

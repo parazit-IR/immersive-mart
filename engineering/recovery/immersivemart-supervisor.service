@@ -1,0 +1,14 @@
+[Unit]
+Description=ImmersiveMart Autonomous Recovery Supervisor (User Service Template)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/jalalkamali/projects/immersive-mart
+ExecStart=/usr/bin/python3 /home/jalalkamali/projects/immersive-mart/engineering/recovery/supervisor.py --daemon
+Restart=on-failure
+RestartSec=30
+# Automatically exits cleanly (exit code 0) when .mission/state.json reaches COMPLETED.
+
+[Install]
+WantedBy=default.target

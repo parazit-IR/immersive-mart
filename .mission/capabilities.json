@@ -1,0 +1,105 @@
+{
+  "discovered_at": "2026-12-08T13:34:05.477045+00:00",
+  "host": {
+    "os": "Linux",
+    "release": "6.14.0-37-generic",
+    "machine": "x86_64",
+    "cpu_count": 12,
+    "python_version": "3.12.3"
+  },
+  "antigravity": {
+    "cli_path": "/home/jalalkamali/.local/bin/agy",
+    "cli_version": "1.5.26",
+    "supported_features": {
+      "custom_subagents_md": ".agents/agents/*.md (subagent: true, mainAgent: false)",
+      "runtime_subagents": "define_subagent / invoke_subagent / send_message",
+      "skills": ".agents/skills/<name>/SKILL.md (replaces deprecated .agents/workflows/*.md)",
+      "dynamic_workflows": "run_workflow Python orchestration tool",
+      "lifecycle_hooks": ".agents/hooks.json (SessionStart, PreToolUse, PostToolUse, PreInvocation, PostInvocation, Stop)",
+      "headless_cli": "agy --print --mode auto --output-format json --conversation <id>",
+      "quota_inspection": "agy usage --json",
+      "scheduled_automations": "sidecar.json (requires manual user enablement) + local recovery supervisor"
+    }
+  },
+  "tools": {
+    "git": {
+      "available": true,
+      "path": "/usr/bin/git",
+      "version": "git version 2.43.0"
+    },
+    "node": {
+      "available": true,
+      "path": "/home/jalalkamali/.nvm/versions/node/v22.23.4/bin/node",
+      "version": "v22.23.4"
+    },
+    "npm": {
+      "available": true,
+      "path": "/home/jalalkamali/.nvm/versions/node/v22.23.4/bin/npm",
+      "version": "10.9.9"
+    },
+    "java": {
+      "available": true,
+      "path": "/home/jalalkamali/.sdkman/candidates/java/current/bin/java",
+      "version": "openjdk version \"21.0.13\" 2026-10-20 LTS"
+    },
+    "mvn": {
+      "available": true,
+      "path": "/home/jalalkamali/.sdkman/candidates/maven/current/bin/mvn",
+      "version": "Apache Maven 3.9.6 (bc0240f3c744dd6b6ec2920b3cd08dcc295161ae)"
+    },
+    "python3": {
+      "available": true,
+      "path": "/usr/bin/python3",
+      "version": "Python 3.12.3"
+    },
+    "docker": {
+      "available": true,
+      "path": "/usr/bin/docker",
+      "version": "Docker version 29.9.2, build a82e528"
+    },
+    "docker_compose": {
+      "available": true,
+      "path": "/usr/bin/docker",
+      "version": "Docker Compose version v5.6.1"
+    },
+    "psql": {
+      "available": true,
+      "path": "/usr/bin/psql",
+      "version": "psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+    },
+    "firefox": {
+      "available": true,
+      "path": "/usr/bin/firefox",
+      "version": "Mozilla Firefox 146.0.1"
+    },
+    "agy": {
+      "available": true,
+      "path": "/home/jalalkamali/.local/bin/agy",
+      "version": "1.5.26"
+    },
+    "zip": {
+      "available": true,
+      "path": "/usr/bin/zip",
+      "version": "Copyright (c) 1990-2008 Info-ZIP - Type 'zip \"-L\"' for software license."
+    },
+    "blender": {
+      "available": true,
+      "path": "/home/jalalkamali/Applications/blender-5.3.0-linux-x64/blender",
+      "version": "Blender 5.3.0"
+    },
+    "chromium": {
+      "available": true,
+      "path": "/usr/bin/google-chrome",
+      "version": "Google Chrome 156.0.8078.79"
+    }
+  },
+  "services": {
+    "docker_daemon_reachable": true,
+    "docker_daemon_summary": "29.9.2",
+    "python_pillow": {
+      "ok": true,
+      "exit_code": 0,
+      "summary": "10.2.0"
+    }
+  }
+}

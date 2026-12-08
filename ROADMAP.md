@@ -1,0 +1,14 @@
+# ImmersiveMart — Product & Engineering Roadmap
+
+| Phase | Name | Primary Agents | Exit Criteria | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Phase 0** | Autonomous Engineering Infrastructure | `master-orchestrator`, `software-architect`, `devops-engineer` | Native agents/skills/hooks, state machine, tool adapters, external supervisor, and recovery simulation tests pass | `IN_PROGRESS` |
+| **Phase 1** | Walking Skeleton | `frontend-engineer`, `software-architect`, `qa-engineer` | Monorepo packages (`shared`, `design-system`, `three-engine`, `web`) build, typecheck, pass unit tests, and render 3D canvas in Chromium | `PENDING` |
+| **Phase 2** | Realistic Supermarket & Navigation | `environment-artist-3d`, `graphics-rendering-engineer`, `frontend-engineer` | 28m×32m photorealistic store, GLB fixtures, PBR textures, 5 navigable lanes, FPS + mobile controls, verified collision world | `PENDING` |
+| **Phase 3** | Grocery Product System | `product-manager`, `environment-artist-3d`, `frontend-engineer`, `ui-ux-designer` | 36 unique SKUs (~1,100 instanced shelf items), realistic packaging labels, per-instance hover highlight, single-click 3D product drawer | `PENDING` |
+| **Phase 4** | Physical 3D Shopping Cart | `environment-artist-3d`, `frontend-engineer`, `graphics-rendering-engineer` | Camera-coupled metal trolley, debounced double-click adding exact qty 1, 3D Bezier shelf-to-cart flight animation, deterministic collision-aware basket packing | `PENDING` |
+| **Phase 5** | Backend & Persistence | `backend-engineer`, `database-engineer`, `frontend-engineer` | Java 21 + Spring Boot 3.4 + PostgreSQL 16 + Flyway migrations, live REST APIs, persistent session cart across refresh, integration tests pass | `PENDING` |
+| **Phase 6** | Checkout & Administration | `backend-engineer`, `frontend-engineer`, `security-engineer`, `ui-ux-designer` | Extensible simulated payment, idempotent server-authoritative checkout, order confirmation, catalog search/locate, RBAC-protected `/admin` portal | `PENDING` |
+| **Phase 7** | Cinematic Refinement | `graphics-rendering-engineer`, `environment-artist-3d`, `qa-engineer` | Procedural interior HDRI, terrazzo reflections, AO/Bloom, graphics presets, 8 required viewpoints + UI screenshots captured and visually inspected | `PENDING` |
+| **Phase 8** | Quality & Optimization | `qa-engineer`, `code-reviewer`, `security-engineer`, `performance-engineer` | Full Playwright E2E, accessibility, independent reviews, real measured performance benchmarks across presets, zero critical/high blockers | `PENDING` |
+| **Phase 9** | Final Delivery | `devops-engineer`, `documentation-engineer`, `release-manager` | Docker Compose clean build & healthchecks verified, full docs & OpenAPI exported, Git tag `v1.0.0`, `immersive-mart-release.zip` verified, automations stopped | `PENDING` |

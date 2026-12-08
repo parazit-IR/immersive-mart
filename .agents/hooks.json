@@ -1,0 +1,31 @@
+{
+  "immersivemart-mission-lifecycle": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ../engineering/harness/hooks.py session-start",
+        "timeout": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../engineering/harness/hooks.py post-tool-use",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ../engineering/harness/hooks.py stop",
+        "timeout": 15
+      }
+    ]
+  }
+}
