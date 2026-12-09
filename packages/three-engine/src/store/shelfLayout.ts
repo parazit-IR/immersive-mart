@@ -32,7 +32,100 @@ export function generateShelfInstances(
   const priceTags: ShelfPriceTagAnchor[] = [];
   const skuFocusPoints: GeneratedShelfLayout["skuFocusPoints"] = {};
 
-  for (const pl of placements) {
+  // Expand primary placements with abundant department-matched visual merchandising bays
+  // so every gondola tier, dairy cooler deck, and glass freezer shelf looks richly stocked
+  // while preserving the exact 36 unique purchasable SKUs.
+  const occupiedKeys = new Set<string>(
+    placements.map((p) => `${p.fixtureCode}|${p.side}|${p.shelfLevel}|${p.slotIndex}`)
+  );
+  const expandedPlacements: ShelfPlacement[] = [...placements];
+
+  const byCategory = (slugs: string[]) =>
+    products.filter((p) => slugs.includes(p.categorySlug));
+
+  const departmentPools: Record<string, Product[]> = {
+    "GON-1": byCategory(["pantry-pasta", "breakfast-bakery"]),
+    "GON-2": byCategory(["pantry-pasta", "breakfast-bakery"]),
+    "GON-3": byCategory(["breakfast-bakery", "snacks-frozen"]),
+    "GON-4": byCategory(["beverages", "snacks-frozen"]),
+    "DRY-1": byCategory(["dairy-eggs"]),
+    "DRY-2": byCategory(["dairy-eggs"]),
+    "DRY-3": byCategory(["dairy-eggs"]),
+    "FRZ-1": byCategory(["beverages"]),
+    "FRZ-2": byCategory(["snacks-frozen", "beverages"]),
+  };
+
+  let synthId = 1000;
+  for (const fixture of fixtures) {
+    const pool = departmentPools[fixture.fixtureCode];
+    if (!pool || pool.length === 0) continue;
+
+    if (fixture.fixtureType === "gondola") {
+      for (const side of ["left", "right"] as const) {
+        for (let lvl = 0; lvl <= 3; lvl++) {
+          for (let slot = 0; slot <= 2; slot++) {
+            const key = `${fixture.fixtureCode}|${side}|${lvl}|${slot}`;
+            if (occupiedKeys.has(key)) continue;
+            occupiedKeys.add(key);
+            const pick = pool[(synthId + lvl * 3 + slot) % pool.length];
+            const facings = pick.dimensionsCm.width > 18 ? 4 : pick.dimensionsCm.width > 12 ? 5 : 6;
+            expandedPlacements.push({
+              id: synthId++,
+              sku: pick.sku,
+              fixtureCode: fixture.fixtureCode,
+              side,
+              shelfLevel: lvl,
+              slotIndex: slot,
+              facings,
+              depthCount: 4,
+            });
+          }
+        }
+      }
+    } else if (fixture.fixtureType === "dairy_fridge") {
+      for (let lvl = 0; lvl <= 3; lvl++) {
+        for (let slot = 0; slot <= 1; slot++) {
+          const key = `${fixture.fixtureCode}|front|${lvl}|${slot}`;
+          if (occupiedKeys.has(key)) continue;
+          occupiedKeys.add(key);
+          const pick = pool[(synthId + lvl * 2 + slot) % pool.length];
+          const facings = pick.dimensionsCm.width > 18 ? 4 : 6;
+          expandedPlacements.push({
+            id: synthId++,
+            sku: pick.sku,
+            fixtureCode: fixture.fixtureCode,
+            side: "front",
+            shelfLevel: lvl,
+            slotIndex: slot,
+            facings,
+            depthCount: 4,
+          });
+        }
+      }
+    } else if (fixture.fixtureType === "glass_freezer") {
+      for (let lvl = 0; lvl <= 3; lvl++) {
+        for (let slot = 0; slot <= 2; slot++) {
+          const key = `${fixture.fixtureCode}|front|${lvl}|${slot}`;
+          if (occupiedKeys.has(key)) continue;
+          occupiedKeys.add(key);
+          const pick = pool[(synthId + lvl * 3 + slot) % pool.length];
+          const facings = pick.dimensionsCm.width > 18 ? 4 : 6;
+          expandedPlacements.push({
+            id: synthId++,
+            sku: pick.sku,
+            fixtureCode: fixture.fixtureCode,
+            side: "front",
+            shelfLevel: lvl,
+            slotIndex: slot,
+            facings,
+            depthCount: 4,
+          });
+        }
+      }
+    }
+  }
+
+  for (const pl of expandedPlacements) {
     const fixture = fixtureMap.get(pl.fixtureCode);
     const product = productMap.get(pl.sku);
     if (!fixture || !product) continue;
@@ -114,7 +207,7 @@ export function generateShelfInstances(
           const pz = slotCenterZ + zOffset;
           const idx = r * cols + c;
           instances.push({
-            instanceId: `${pl.sku}@${fixture.fixtureCode}#${idx}`,
+            instanceId: `${pl.sku}@${fixture.fixtureCode}-${pl.side}-L${pl.shelfLevel}-S${pl.slotIndex}#${idx}`,
             sku: pl.sku,
             fixtureCode: fixture.fixtureCode,
             aisleLabel: product.aisleLabel,
@@ -129,7 +222,7 @@ export function generateShelfInstances(
       }
 
       priceTags.push({
-        id: `tag-${pl.sku}`,
+        id: `tag-${pl.id}-${pl.sku}`,
         sku: pl.sku,
         productName: product.name,
         brand: product.brand,
@@ -139,11 +232,13 @@ export function generateShelfInstances(
         rotationY: rotY,
       });
 
-      skuFocusPoints[pl.sku] = {
-        position: [frontEdgeX, shelfY + hM / 2, slotCenterZ],
-        lookFrom: [fixture.posX + dirX * 1.9, 1.68, slotCenterZ],
-        yaw: dirX > 0 ? Math.PI / 2 : -Math.PI / 2,
-      };
+      if (!skuFocusPoints[pl.sku]) {
+        skuFocusPoints[pl.sku] = {
+          position: [frontEdgeX, shelfY + hM / 2, slotCenterZ],
+          lookFrom: [fixture.posX + dirX * 1.9, 1.68, slotCenterZ],
+          yaw: dirX > 0 ? Math.PI / 2 : -Math.PI / 2,
+        };
+      }
       continue;
     }
 
@@ -168,7 +263,7 @@ export function generateShelfInstances(
           const pz = frontEdgeZ - (dM / 2 + r * depthStepZ);
           const idx = r * cols + c;
           instances.push({
-            instanceId: `${pl.sku}@${fixture.fixtureCode}#${idx}`,
+            instanceId: `${pl.sku}@${fixture.fixtureCode}-L${pl.shelfLevel}-S${pl.slotIndex}#${idx}`,
             sku: pl.sku,
             fixtureCode: fixture.fixtureCode,
             aisleLabel: product.aisleLabel,
@@ -183,7 +278,7 @@ export function generateShelfInstances(
       }
 
       priceTags.push({
-        id: `tag-${pl.sku}`,
+        id: `tag-${pl.id}-${pl.sku}`,
         sku: pl.sku,
         productName: product.name,
         brand: product.brand,
@@ -193,11 +288,13 @@ export function generateShelfInstances(
         rotationY: 0,
       });
 
-      skuFocusPoints[pl.sku] = {
-        position: [slotCenterX, shelfY + hM / 2, frontEdgeZ],
-        lookFrom: [slotCenterX, 1.68, fixture.posZ + 2.4],
-        yaw: 0,
-      };
+      if (!skuFocusPoints[pl.sku]) {
+        skuFocusPoints[pl.sku] = {
+          position: [slotCenterX, shelfY + hM / 2, frontEdgeZ],
+          lookFrom: [slotCenterX, 1.68, fixture.posZ + 2.4],
+          yaw: 0,
+        };
+      }
       continue;
     }
 
@@ -222,7 +319,7 @@ export function generateShelfInstances(
           const pz = slotCenterZ + zOffset;
           const idx = r * cols + c;
           instances.push({
-            instanceId: `${pl.sku}@${fixture.fixtureCode}#${idx}`,
+            instanceId: `${pl.sku}@${fixture.fixtureCode}-L${pl.shelfLevel}-S${pl.slotIndex}#${idx}`,
             sku: pl.sku,
             fixtureCode: fixture.fixtureCode,
             aisleLabel: product.aisleLabel,
@@ -237,7 +334,7 @@ export function generateShelfInstances(
       }
 
       priceTags.push({
-        id: `tag-${pl.sku}`,
+        id: `tag-${pl.id}-${pl.sku}`,
         sku: pl.sku,
         productName: product.name,
         brand: product.brand,
@@ -247,11 +344,13 @@ export function generateShelfInstances(
         rotationY: -Math.PI / 2,
       });
 
-      skuFocusPoints[pl.sku] = {
-        position: [frontEdgeX, shelfY + hM / 2, slotCenterZ],
-        lookFrom: [fixture.posX - 2.6, 1.68, slotCenterZ],
-        yaw: -Math.PI / 2,
-      };
+      if (!skuFocusPoints[pl.sku]) {
+        skuFocusPoints[pl.sku] = {
+          position: [frontEdgeX, shelfY + hM / 2, slotCenterZ],
+          lookFrom: [fixture.posX - 2.6, 1.68, slotCenterZ],
+          yaw: -Math.PI / 2,
+        };
+      }
     }
   }
 

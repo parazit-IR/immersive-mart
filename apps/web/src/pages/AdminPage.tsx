@@ -67,6 +67,18 @@ export const AdminPage: React.FC = () => {
           depthCount: pl.depthCount,
         };
       }
+      for (const prod of layout.products) {
+        if (!plMap[prod.sku]) {
+          plMap[prod.sku] = {
+            fixtureCode: prod.fixtureCode || "GON-1",
+            side: "front",
+            shelfLevel: prod.shelfLevel ?? 1,
+            slotIndex: 0,
+            facings: 5,
+            depthCount: 4,
+          };
+        }
+      }
       setPriceEdits(pMap);
       setStockEdits(sMap);
       setPlacementEdits(plMap);
@@ -117,10 +129,14 @@ export const AdminPage: React.FC = () => {
   };
 
   const handleSaveStock = async (sku: string) => {
-    const qty = parseInt(stockEdits[sku] ?? "0", 10);
+    const qty = Number.parseInt(stockEdits[sku] ?? "", 10);
+    if (!Number.isFinite(qty) || qty < 0) {
+      setStatusMsg(`Please enter a valid non-negative integer stock quantity for ${sku}.`);
+      return;
+    }
     setStatusMsg(null);
     try {
-      await apiClient.adminUpdateInventory(username, password, sku, Math.max(0, qty));
+      await apiClient.adminUpdateInventory(username, password, sku, qty);
       setStatusMsg(`Updated inventory for ${sku} to ${qty} units.`);
       await loadAll(username, password);
     } catch (err) {

@@ -1,0 +1,10 @@
+# Local development & automated test profile defaults only.
+# Production deployments MUST omit `dev` profile and supply SPRING_DATASOURCE_PASSWORD & IMMERSIVEMART_ADMIN_PASSWORD explicitly.
+spring:
+  datasource:
+    password: ${SPRING_DATASOURCE_PASSWORD:immersivemart_local}
+
+immersivemart:
+  admin:
+    username: ${IMMERSIVEMART_ADMIN_USERNAME:storeadmin}
+    password: ${IMMERSIVEMART_ADMIN_PASSWORD:VerdantAdmin!2026}

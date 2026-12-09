@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { MeshReflectorMaterial, useGLTF, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import type { QualityConfig, StoreFixture } from "@immersive-mart/shared";
@@ -8,8 +8,8 @@ function makeSignTexture(
   subtitle: string,
   bgColor: string,
   accentColor: string,
-  width = 512,
-  height = 160
+  width = 1024,
+  height = 240
 ): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -19,16 +19,16 @@ function makeSignTexture(
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, width, height);
     ctx.fillStyle = accentColor;
-    ctx.fillRect(0, height - 12, width, 12);
+    ctx.fillRect(0, height - 16, width, 16);
     ctx.fillStyle = "#f8fafc";
-    ctx.font = "700 44px Inter, system-ui, sans-serif";
+    ctx.font = "700 66px Inter, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(title, width / 2, height * 0.42);
+    ctx.fillText(title, width / 2, height * 0.4, width - 96);
     if (subtitle) {
       ctx.fillStyle = "#cbd5e1";
-      ctx.font = "500 22px Inter, system-ui, sans-serif";
-      ctx.fillText(subtitle, width / 2, height * 0.74);
+      ctx.font = "600 28px Inter, system-ui, sans-serif";
+      ctx.fillText(subtitle, width / 2, height * 0.74, width - 96);
     }
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -58,6 +58,7 @@ const DepartmentSign: React.FC<{
     () => makeSignTexture(title, subtitle, bgColor, accentColor),
     [title, subtitle, bgColor, accentColor]
   );
+  useEffect(() => () => tex.dispose(), [tex]);
   return (
     <group position={position} rotation={rotation}>
       <mesh castShadow>
@@ -84,9 +85,10 @@ const HangingAisleSign: React.FC<{
   position: [number, number, number];
 }> = ({ aisleNum, subtitle, position }) => {
   const tex = useMemo(
-    () => makeSignTexture(aisleNum, subtitle, "#172026", "#10b981", 512, 180),
+    () => makeSignTexture(aisleNum, subtitle, "#172026", "#10b981", 1024, 280),
     [aisleNum, subtitle]
   );
+  useEffect(() => () => tex.dispose(), [tex]);
   return (
     <group position={position}>
       {/* Suspension rods to ceiling */}

@@ -50,10 +50,18 @@ public class CartService {
         });
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public CartDtos.CartResponseDto getCart(String sessionToken) {
-        ShoppingCartEntity cart = getOrCreateCart(sessionToken);
-        return toResponse(cart);
+        return cartRepository.findBySessionToken(sessionToken)
+                .map(this::toResponse)
+                .orElseGet(() -> new CartDtos.CartResponseDto(
+                        sessionToken,
+                        List.of(),
+                        0,
+                        BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP),
+                        BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP),
+                        BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP)
+                ));
     }
 
     @Transactional
@@ -130,8 +138,13 @@ public class CartService {
     }
 
     public CartDtos.CartResponseDto toResponse(ShoppingCartEntity cart) {
-        Map<Long, InventoryEntity> invMap = inventoryRepository.findAll().stream()
-                .collect(Collectors.toMap(InventoryEntity::getProductId, Function.identity()));
+        List<Long> productIds = cart.getItems().stream()
+                .map(i -> i.getProduct().getId())
+                .toList();
+        Map<Long, InventoryEntity> invMap = productIds.isEmpty()
+                ? Map.of()
+                : inventoryRepository.findAllById(productIds).stream()
+                        .collect(Collectors.toMap(InventoryEntity::getProductId, Function.identity()));
 
         List<CartDtos.CartItemDto> itemDtos = new ArrayList<>();
         int totalItems = 0;

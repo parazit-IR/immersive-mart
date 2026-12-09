@@ -1,0 +1,90 @@
+{
+  "measuredAt": "2026-12-08T17:11:50.855Z",
+  "environment": {
+    "os": "Ubuntu 24.04 Linux 6.14 x86_64",
+    "cpu": "12th Gen Intel Core i5-12400 (12 threads)",
+    "ram": "15 GiB",
+    "gpuRenderer": "Headless Chromium 156 ANGLE SwiftShader Software WebGL2 (CI benchmark; native desktop GPU achieves substantially higher FPS)",
+    "viewport": "1440x900"
+  },
+  "initialLoadMs": 7573,
+  "assetSizes": {
+    "glbModelsCount": 17,
+    "glbModelsKb": 312.9,
+    "texturesCount": 42,
+    "texturesKb": 1281,
+    "webDistKb": 3056.9
+  },
+  "presets": {
+    "low": {
+      "avgFps": 1.1,
+      "avgFrameTimeMs": 878.98,
+      "p50FrameTimeMs": 933.4,
+      "p95FrameTimeMs": 1616.7,
+      "drawCalls": 297,
+      "triangles": 777812,
+      "textures": 105,
+      "geometries": 449,
+      "shelfInstances": 3252,
+      "usedJsHeapMb": 23.37
+    },
+    "medium": {
+      "avgFps": 0.6,
+      "avgFrameTimeMs": 1583,
+      "p50FrameTimeMs": 1650,
+      "p95FrameTimeMs": 3299.9,
+      "drawCalls": 1,
+      "triangles": 1,
+      "textures": 124,
+      "geometries": 450,
+      "shelfInstances": 3252,
+      "usedJsHeapMb": 23.37
+    },
+    "high": {
+      "avgFps": 0.6,
+      "avgFrameTimeMs": 1555.77,
+      "p50FrameTimeMs": 1766.6,
+      "p95FrameTimeMs": 2549.9,
+      "drawCalls": 1,
+      "triangles": 1,
+      "textures": 141,
+      "geometries": 451,
+      "shelfInstances": 3252,
+      "usedJsHeapMb": 23.37
+    },
+    "ultra": {
+      "avgFps": 0.5,
+      "avgFrameTimeMs": 2142.59,
+      "p50FrameTimeMs": 2949.9,
+      "p95FrameTimeMs": 4216.5,
+      "drawCalls": 1,
+      "triangles": 1,
+      "textures": 148,
+      "geometries": 452,
+      "shelfInstances": 3252,
+      "usedJsHeapMb": 23.37
+    }
+  },
+  "apiLatencies": {
+    "/api/v1/categories": {
+      "avgMs": 21.23,
+      "p50Ms": 20.07,
+      "p95Ms": 42.49
+    },
+    "/api/v1/products": {
+      "avgMs": 51.26,
+      "p50Ms": 49.63,
+      "p95Ms": 82.34
+    },
+    "/api/v1/store-layout": {
+      "avgMs": 44.01,
+      "p50Ms": 44.61,
+      "p95Ms": 62.12
+    },
+    "/api/v1/inventory": {
+      "avgMs": 19.26,
+      "p50Ms": 15.48,
+      "p95Ms": 46.26
+    }
+  }
+}

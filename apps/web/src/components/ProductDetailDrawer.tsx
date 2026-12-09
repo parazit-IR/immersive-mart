@@ -136,7 +136,7 @@ export const ProductDetailDrawer: React.FC = () => {
           <QuantityStepper
             value={qty}
             min={1}
-            max={Math.max(1, remainingAddable)}
+            max={Math.min(99, Math.max(1, remainingAddable))}
             onChange={setQty}
             ariaLabel="Product quantity"
           />

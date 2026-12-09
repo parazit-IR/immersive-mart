@@ -325,9 +325,11 @@ export const useStoreApp = create<StoreAppState>((set, get) => ({
     }
 
     // Trigger genuine 3D Shelf-to-Cart flight animation if we have a 3D shelf origin
+    let createdTransferId: string | null = null;
     if (sourceInstance) {
+      createdTransferId = `tr-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const transfer: ActiveFlightTransfer = {
-        transferId: `tr-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        transferId: createdTransferId,
         sku: product.sku,
         archetype: product.archetype,
         textureUrl: product.textureUrl,
@@ -341,6 +343,8 @@ export const useStoreApp = create<StoreAppState>((set, get) => ({
       set((s) => ({
         pickedInstanceIds: [...s.pickedInstanceIds, sourceInstance.instanceId],
         activeTransfers: [...s.activeTransfers, transfer],
+        hoveredInstance: s.hoveredInstance?.instanceId === sourceInstance.instanceId ? null : s.hoveredInstance,
+        hoveredProduct: s.hoveredInstance?.instanceId === sourceInstance.instanceId ? null : s.hoveredProduct,
       }));
     }
 
@@ -358,6 +362,15 @@ export const useStoreApp = create<StoreAppState>((set, get) => ({
         get().pushToast(`Added ${qty} × ${product.name} to cart`, "success");
         return true;
       } catch (err) {
+        // Roll back optimistic shelf hide & flight transfer so physical/logical state stay strictly synchronized
+        if (sourceInstance) {
+          set((s) => ({
+            pickedInstanceIds: s.pickedInstanceIds.filter((id) => id !== sourceInstance.instanceId),
+            activeTransfers: createdTransferId
+              ? s.activeTransfers.filter((t) => t.transferId !== createdTransferId)
+              : s.activeTransfers,
+          }));
+        }
         const message = err instanceof Error ? err.message : "Could not add item to cart";
         get().pushToast(message, "error");
         return false;

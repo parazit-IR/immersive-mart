@@ -1,9 +1,37 @@
 FROM maven:3.9.9-eclipse-temurin-21-alpine AS build
+ARG HTTP_PROXY=""
+ARG HTTPS_PROXY=""
+ARG http_proxy=""
+ARG https_proxy=""
 WORKDIR /workspace
+COPY apps/backend/.mvn ./.mvn
 COPY apps/backend/pom.xml ./pom.xml
-RUN mvn -B dependency:go-offline
 COPY apps/backend/src ./src
-RUN mvn -B -DskipTests package
+RUN set -eux; \
+    PROXY_URL="${HTTPS_PROXY:-${https_proxy:-${HTTP_PROXY:-${http_proxy:-}}}}"; \
+    EXTRA_MVN_OPTS=""; \
+    if [ -n "$PROXY_URL" ]; then \
+      P_CLEAN="${PROXY_URL#*://}"; \
+      P_CLEAN="${P_CLEAN%%/*}"; \
+      P_HOST="${P_CLEAN%%:*}"; \
+      P_PORT="${P_CLEAN##*:}"; \
+      if [ -n "$P_HOST" ] && [ -n "$P_PORT" ] && [ "$P_HOST" != "$P_PORT" ] && nc -z -w 2 "$P_HOST" "$P_PORT" 2>/dev/null; then \
+        EXTRA_MVN_OPTS="-Dhttp.proxyHost=$P_HOST -Dhttp.proxyPort=$P_PORT -Dhttps.proxyHost=$P_HOST -Dhttps.proxyPort=$P_PORT"; \
+      else \
+        unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy; \
+      fi; \
+    fi; \
+    if ! getent hosts repo.maven.apache.org >/dev/null 2>&1; then \
+      MVN_IP="$(nslookup repo.maven.apache.org 1.1.1.1 2>/dev/null | awk '/^Address: [0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print $2; exit }')"; \
+      if [ -z "$MVN_IP" ]; then \
+        MVN_IP="$(nslookup repo.maven.apache.org 8.8.8.8 2>/dev/null | awk '/^Address: [0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print $2; exit }')"; \
+      fi; \
+      if [ -n "$MVN_IP" ]; then \
+        printf '%s repo.maven.apache.org repo.apache.maven.org\n127.0.0.1 localhost\n' "$MVN_IP" > /tmp/mvn_hosts; \
+        EXTRA_MVN_OPTS="$EXTRA_MVN_OPTS -Djdk.net.hosts.file=/tmp/mvn_hosts"; \
+      fi; \
+    fi; \
+    MAVEN_OPTS="${MAVEN_OPTS:-} $EXTRA_MVN_OPTS" mvn -B -s .mvn/settings.xml -DskipTests package
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app

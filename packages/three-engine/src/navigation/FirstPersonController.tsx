@@ -15,6 +15,7 @@ export interface FirstPersonControllerProps {
   pointerLockEnabled: boolean;
   onPointerLockChange: (locked: boolean) => void;
   disabled?: boolean;
+  maxDrawDistance?: number;
   teleportTarget: { position: [number, number, number]; yaw: number; pitch: number; seq: number } | null;
   touchStateRef: React.MutableRefObject<TouchNavigationState>;
   onPositionUpdate?: (pos: [number, number, number], yaw: number, pitch: number) => void;
@@ -31,6 +32,7 @@ export const FirstPersonController: React.FC<FirstPersonControllerProps> = ({
   pointerLockEnabled,
   onPointerLockChange,
   disabled = false,
+  maxDrawDistance = 70,
   teleportTarget,
   touchStateRef,
   onPositionUpdate,
@@ -49,13 +51,19 @@ export const FirstPersonController: React.FC<FirstPersonControllerProps> = ({
   useEffect(() => {
     camera.position.set(0, EYE_HEIGHT, 12.6);
     camera.near = 0.08;
-    camera.far = 95;
+    camera.far = maxDrawDistance;
     camera.updateProjectionMatrix();
     yawRef.current = 0;
     pitchRef.current = -0.04;
     eulerRef.current.set(pitchRef.current, yawRef.current, 0, "YXZ");
     camera.quaternion.setFromEuler(eulerRef.current);
   }, [camera]);
+
+  // Keep camera.far synchronized with graphics quality preset
+  useEffect(() => {
+    camera.far = maxDrawDistance;
+    camera.updateProjectionMatrix();
+  }, [camera, maxDrawDistance]);
 
   // Apply explicit waypoint/debug teleport
   useEffect(() => {

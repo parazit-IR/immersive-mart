@@ -121,8 +121,10 @@ export const apiClient = {
     });
   },
 
-  async getOrder(orderReference: string): Promise<OrderConfirmation> {
-    return requestJson<OrderConfirmation>(`${API_BASE}/orders/${encodeURIComponent(orderReference)}`);
+  async getOrder(orderReference: string, sessionToken: string): Promise<OrderConfirmation> {
+    return requestJson<OrderConfirmation>(`${API_BASE}/orders/${encodeURIComponent(orderReference)}`, {
+      headers: { "X-Session-Token": sessionToken },
+    });
   },
 
   // --- Admin Endpoints (HTTP Basic Auth verified by Spring Security ROLE_ADMIN) ---

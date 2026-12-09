@@ -8,6 +8,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -19,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@ActiveProfiles("dev")
 class ImmersiveMartApiIntegrationTests {
 
     @Autowired
@@ -163,6 +165,14 @@ class ImmersiveMartApiIntegrationTests {
         assertThat(objectMapper.readTree(replay.getResponse().getContentAsString())
                 .get("orderReference").asText()).isEqualTo(orderRef);
 
+        // Cross-session idempotency replay must be rejected with 409 Conflict (no cross-session PII leak!)
+        String hijackPayload = okPayload.replace(session, "other-session-" + UUID.randomUUID());
+        mockMvc.perform(post("/api/v1/checkout")
+                        .header("Idempotency-Key", idemKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(hijackPayload))
+                .andExpect(status().isConflict());
+
         // Inventory deducted exactly once (by 2 units)
         JsonNode invAfterCheckout = objectMapper.readTree(
                 mockMvc.perform(get("/api/v1/inventory/" + sku))
@@ -174,8 +184,13 @@ class ImmersiveMartApiIntegrationTests {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalItems").value(0));
 
-        // Persisted order retrievable by reference
+        // Unauthenticated order lookup without matching X-Session-Token must be rejected (403 Forbidden - anti-IDOR)
         mockMvc.perform(get("/api/v1/orders/" + orderRef))
+                .andExpect(status().isForbidden());
+
+        // Persisted order retrievable with matching X-Session-Token header
+        mockMvc.perform(get("/api/v1/orders/" + orderRef)
+                        .header("X-Session-Token", session))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.orderReference").value(orderRef));
     }

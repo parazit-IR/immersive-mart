@@ -1,0 +1,53 @@
+name: ImmersiveMart CI Quality Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: immersivemart
+          POSTGRES_USER: immersivemart
+          POSTGRES_PASSWORD: immersivemart_local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Run harness & recovery tests
+        run: python3 -m unittest discover -s engineering/tests -v
+      - name: Install frontend dependencies & verify
+        run: |
+          npm ci
+          npm run typecheck
+          npm run test:unit
+          npm run build
+      - name: Run Spring Boot backend integration tests
+        env:
+          SPRING_PROFILES_ACTIVE: dev
+        run: mvn -B -s apps/backend/.mvn/settings.xml -f apps/backend/pom.xml test package
+      - name: Run Playwright E2E suite
+        run: |
+          npx playwright install chromium
+          ./engineering/scripts/run_fullstack_playwright.sh tests/e2e/full_journey.spec.ts

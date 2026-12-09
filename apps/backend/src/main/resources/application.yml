@@ -7,7 +7,7 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://127.0.0.1:5432/immersivemart}
     username: ${SPRING_DATASOURCE_USERNAME:immersivemart}
-    password: ${SPRING_DATASOURCE_PASSWORD:immersivemart_local}
+    password: ${SPRING_DATASOURCE_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -41,4 +41,4 @@ immersivemart:
     allowed-origins: ${IMMERSIVEMART_CORS_ORIGINS:http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:4173,http://localhost:4173,http://localhost:8080,http://127.0.0.1:3000,http://localhost:3000}
   admin:
     username: ${IMMERSIVEMART_ADMIN_USERNAME:storeadmin}
-    password: ${IMMERSIVEMART_ADMIN_PASSWORD:VerdantAdmin!2026}
+    password: ${IMMERSIVEMART_ADMIN_PASSWORD}

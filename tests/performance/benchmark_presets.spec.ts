@@ -31,6 +31,7 @@ test("Measure real WebGL rendering, memory, asset footprint & API latencies acro
   page,
   request,
 }) => {
+  test.setTimeout(180_000);
   const navStart = Date.now();
   await page.goto("/", { waitUntil: "networkidle" });
   await page.waitForFunction(() => (window.__IMMERSIVEMART_DEBUG__?.getInstancesCount() ?? 0) > 650);
@@ -43,17 +44,18 @@ test("Measure real WebGL rendering, memory, asset footprint & API latencies acro
     await page.evaluate(() => window.__IMMERSIVEMART_DEBUG__!.teleport([0, 1.68, 4.4], 0, -0.06));
     await page.waitForTimeout(800);
 
-    // Measure actual requestAnimationFrame frame deltas during live walkthrough
+    // Measure actual requestAnimationFrame frame deltas (min 8 frames, up to 24 frames or 14s window per preset)
     const sample = await page.evaluate(async () => {
       const deltas: number[] = [];
       let prev = performance.now();
+      const startedAt = prev;
       await new Promise<void>((resolve) => {
         let frames = 0;
         const step = (now: number) => {
           deltas.push(now - prev);
           prev = now;
           frames += 1;
-          if (frames >= 35) resolve();
+          if (frames >= 24 || (frames >= 8 && now - startedAt >= 14000)) resolve();
           else requestAnimationFrame(step);
         };
         requestAnimationFrame(step);

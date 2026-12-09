@@ -50,6 +50,12 @@ def handle_post_tool_use(payload: dict) -> dict:
     store = MissionStateStore(REPO_ROOT)
     if not store.mission_dir.exists():
         return {}
+    if store.state_path.exists():
+        try:
+            if store.load_state().get("mission_status") == "COMPLETED":
+                return {}
+        except Exception:
+            pass
     tool_call = payload.get("toolCall") or {}
     name = tool_call.get("name", "unknown")
     args = tool_call.get("args") or {}
@@ -105,7 +111,10 @@ def handle_stop(payload: dict) -> dict:
     if not state.get("auto_continue", False):
         return {}
 
-    # 3. Prevent continuation loops or interfering with errors/cancellations
+    # 3. Prevent continuation loops, subagent interference, or overriding errors/cancellations
+    last_input = str(payload.get("lastUserInput") or "").lower()
+    if "perform an independent" in last_input:
+        return {}
     if term_reason != "NO_TOOL_CALL" or continuation_active or execution_num >= 2:
         return {}
 

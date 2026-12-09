@@ -28,7 +28,7 @@ public final class CheckoutDtos {
             @NotBlank @Pattern(regexp = "STANDARD|EXPRESS|PICKUP") String deliveryMethod,
             @NotBlank @Pattern(regexp = "CARD|DIGITAL_WALLET") String paymentMethod,
             @NotBlank @Size(max = 160) String cardHolderName,
-            @Pattern(regexp = "\\d{4}") String cardLastFour,
+            @NotBlank @Pattern(regexp = "\\d{4}") String cardLastFour,
             @Size(max = 64) String paymentToken
     ) {}
 

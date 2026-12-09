@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ProductArchetype } from "@immersive-mart/shared";
 import { useArchetypeGeometries } from "../store/InstancedProductShelves";
+import { getSharedTexture } from "../textures/textureCache";
 
 export interface ActiveFlightTransfer {
   transferId: string;
@@ -26,13 +27,7 @@ const FlyingProductMesh: React.FC<{
   const meshRef = useRef<THREE.Mesh>(null);
   const doneRef = useRef(false);
 
-  const texture = useMemo(() => {
-    const tex = new THREE.TextureLoader().load(transfer.textureUrl);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  }, [transfer.textureUrl]);
-
-  useEffect(() => () => texture.dispose(), [texture]);
+  const texture = useMemo(() => getSharedTexture(transfer.textureUrl), [transfer.textureUrl]);
 
   const p0 = useMemo(() => new THREE.Vector3(...transfer.startPosition), [transfer.startPosition]);
   const p1 = useMemo(

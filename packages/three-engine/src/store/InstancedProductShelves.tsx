@@ -4,6 +4,7 @@ import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { Product, ProductArchetype, ShelfInstance } from "@immersive-mart/shared";
 import type { ShelfPriceTagAnchor } from "./shelfLayout";
+import { getSharedPriceTagTexture, getSharedTexture } from "../textures/textureCache";
 
 const ARCHETYPES: ProductArchetype[] = [
   "milk_gable_carton",
@@ -105,19 +106,7 @@ const SkuInstancedBatch: React.FC<SkuInstancedBatchProps> = ({
   onClickInstance,
 }) => {
   const meshRef = useRef<THREE.InstancedMesh>(null);
-  const texture = useMemo(() => {
-    const loader = new THREE.TextureLoader();
-    const tex = loader.load(product.textureUrl);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
-    return tex;
-  }, [product.textureUrl]);
-
-  useEffect(() => {
-    return () => {
-      texture.dispose();
-    };
-  }, [texture]);
+  const texture = useMemo(() => getSharedTexture(product.textureUrl), [product.textureUrl]);
 
   const matParams = useMemo(() => getMaterialParams(product.archetype), [product.archetype]);
 
@@ -188,39 +177,17 @@ const SkuInstancedBatch: React.FC<SkuInstancedBatchProps> = ({
 };
 
 const ShelfPriceTag: React.FC<{ tag: ShelfPriceTagAnchor }> = ({ tag }) => {
-  const tex = useMemo(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 256;
-    canvas.height = 84;
-    const ctx = canvas.getContext("2d");
-    if (ctx) {
-      ctx.fillStyle = tag.discountPercent > 0 ? "#fef3c7" : "#f8fafc";
-      ctx.fillRect(0, 0, 256, 84);
-      ctx.fillStyle = tag.discountPercent > 0 ? "#b45309" : "#0f172a";
-      ctx.fillRect(0, 0, 256, 22);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "700 13px Inter, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(tag.brand.toUpperCase().slice(0, 20), 10, 15);
-      if (tag.discountPercent > 0) {
-        ctx.textAlign = "right";
-        ctx.fillText(`-${tag.discountPercent}%`, 246, 15);
-      }
-      ctx.fillStyle = "#111827";
-      ctx.font = "600 15px Inter, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(tag.productName.slice(0, 22), 10, 46);
-      ctx.fillStyle = "#047857";
-      ctx.font = "800 28px Inter, sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(`$${tag.effectivePrice.toFixed(2)}`, 246, 72);
-    }
-    const t = new THREE.CanvasTexture(canvas);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-  }, [tag.brand, tag.productName, tag.effectivePrice, tag.discountPercent]);
-
-  useEffect(() => () => tex.dispose(), [tex]);
+  const tex = useMemo(
+    () =>
+      getSharedPriceTagTexture(
+        tag.sku,
+        tag.brand,
+        tag.productName,
+        tag.effectivePrice,
+        tag.discountPercent
+      ),
+    [tag.sku, tag.brand, tag.productName, tag.effectivePrice, tag.discountPercent]
+  );
 
   return (
     <mesh position={tag.position} rotation={[0, tag.rotationY, 0]} raycast={() => null}>

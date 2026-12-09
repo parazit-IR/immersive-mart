@@ -47,14 +47,17 @@ public class CheckoutService {
 
     @Transactional
     public CheckoutDtos.OrderConfirmationDto checkout(String idempotencyKey, CheckoutDtos.CheckoutRequestDto req) {
-        if (idempotencyKey == null || idempotencyKey.isBlank()) {
-            throw new BusinessRuleException("Idempotency-Key header is required for checkout.");
+        if (idempotencyKey == null || idempotencyKey.isBlank() || idempotencyKey.trim().length() > 128) {
+            throw new BusinessRuleException("Idempotency-Key header (1..128 chars) is required for checkout.");
         }
         String trimmedKey = idempotencyKey.trim();
 
-        // Idempotent replay: return previously persisted order without double-charging or double-deducting
+        // Session-scoped idempotent replay: prevent cross-session PII disclosure
         Optional<OrderEntity> existing = orderRepository.findByIdempotencyKey(trimmedKey);
         if (existing.isPresent()) {
+            if (!existing.get().getSessionToken().equals(req.sessionToken())) {
+                throw new BusinessRuleException("Idempotency-Key belongs to a different shopping session.", HttpStatus.CONFLICT);
+            }
             return toConfirmation(existing.get());
         }
 
@@ -70,7 +73,7 @@ public class CheckoutService {
         BigDecimal discountTotal = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
         BigDecimal netSubtotal = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
 
-        String orderRef = "IM-" + Year.now().getValue() + "-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+        String orderRef = "IM-" + Year.now().getValue() + "-" + UUID.randomUUID().toString().replace("-", "").substring(0, 10).toUpperCase();
         OrderEntity order = new OrderEntity();
         order.setOrderReference(orderRef);
         order.setIdempotencyKey(trimmedKey);
@@ -113,6 +116,12 @@ public class CheckoutService {
         BigDecimal deliveryFee = computeDeliveryFee(netSubtotal, req.deliveryMethod());
         BigDecimal grandTotal = netSubtotal.add(deliveryFee).setScale(2, RoundingMode.HALF_UP);
 
+        // Deduct stock atomically inside this transaction BEFORE charging payment
+        // (optimistic @Version prevents overselling; payment decline rolls back transaction cleanly)
+        for (ShoppingCartItemEntity ci : cart.getItems()) {
+            inventoryService.deductStock(ci.getProduct(), ci.getQuantity());
+        }
+
         // Process simulated payment through extensible PaymentGateway
         PaymentGateway.PaymentAuthorizationResult payRes = paymentGateway.authorizeAndCapture(
                 new PaymentGateway.PaymentChargeRequest(
@@ -130,11 +139,6 @@ public class CheckoutService {
                     payRes.failureMessage() != null ? payRes.failureMessage() : "Payment authorization declined.",
                     HttpStatus.PAYMENT_REQUIRED
             );
-        }
-
-        // Deduct stock atomically inside this transaction (optimistic @Version protected)
-        for (ShoppingCartItemEntity ci : cart.getItems()) {
-            inventoryService.deductStock(ci.getProduct(), ci.getQuantity());
         }
 
         order.setSubtotalAmount(subtotal.setScale(2, RoundingMode.HALF_UP));
@@ -157,9 +161,12 @@ public class CheckoutService {
     }
 
     @Transactional(readOnly = true)
-    public CheckoutDtos.OrderConfirmationDto getOrder(String orderReference) {
+    public CheckoutDtos.OrderConfirmationDto getOrder(String orderReference, String sessionToken, boolean isAdmin) {
         OrderEntity order = orderRepository.findByOrderReference(orderReference)
                 .orElseThrow(() -> new ResourceNotFoundException("Order not found: " + orderReference));
+        if (!isAdmin && (sessionToken == null || !sessionToken.equals(order.getSessionToken()))) {
+            throw new BusinessRuleException("Access denied for order reference.", HttpStatus.FORBIDDEN);
+        }
         return toConfirmation(order);
     }
 

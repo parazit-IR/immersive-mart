@@ -202,22 +202,22 @@ export const StoreHud: React.FC<StoreHudProps> = ({
       {/* === AISLE QUICK-JUMP ACCESSIBLE DIRECTORY BAR (BOTTOM CENTER) === */}
       <nav
         aria-label="Store Aisle Quick Navigation"
-        className="pointer-events-none fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[95vw]"
+        className="pointer-events-none fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[96vw]"
       >
-        <GlassPanel className="pointer-events-auto px-2 py-1.5 flex items-center gap-1 overflow-x-auto">
-          <Compass className="w-4 h-4 text-emerald-400 shrink-0 mx-1.5" />
+        <div className="pointer-events-auto px-2.5 py-1.5 rounded-2xl bg-stone-950/92 border border-white/20 shadow-2xl backdrop-blur-md flex items-center gap-1 overflow-x-auto">
+          <Compass className="w-4 h-4 text-emerald-400 shrink-0 mx-1" />
           {STORE_WAYPOINTS.map((wp) => (
             <button
               key={wp.id}
               type="button"
               data-testid={`waypoint-${wp.id}`}
               onClick={() => teleportTo(wp.position, wp.yaw, wp.pitch)}
-              className="shrink-0 px-2.5 py-1 text-xs font-medium text-stone-200 hover:text-white hover:bg-white/12 rounded-lg transition cursor-pointer"
+              className="shrink-0 px-2.5 py-1 text-xs font-medium text-stone-100 hover:text-white hover:bg-emerald-600/35 rounded-lg transition cursor-pointer whitespace-nowrap"
             >
               {wp.label}
             </button>
           ))}
-        </GlassPanel>
+        </div>
       </nav>
 
       {/* === ACTIVE WAYPOINT LOCATOR BANNER === */}

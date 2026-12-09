@@ -107,12 +107,19 @@ export const StorefrontPage: React.FC = () => {
     bootstrap();
   }, [bootstrap]);
 
-  // Ctrl+K / Cmd+K opens Catalog Search
+  // Ctrl+K / Cmd+K opens Catalog Search; Escape closes active overlays
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchDrawerOpen(!useStoreApp.getState().searchDrawerOpen);
+      } else if (e.key === "Escape") {
+        const s = useStoreApp.getState();
+        if (s.inspectedProduct) s.closeProductDetail();
+        else if (s.cartDrawerOpen) s.setCartDrawerOpen(false);
+        else if (s.searchDrawerOpen) s.setSearchDrawerOpen(false);
+        else if (s.checkoutModalOpen) s.setCheckoutModalOpen(false);
+        else if (s.helpModalOpen) s.setHelpModalOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);

@@ -37,16 +37,16 @@ public class AdminController {
             @NotBlank @Size(max = 64) String sku,
             @NotBlank @Size(max = 180) String name,
             @NotBlank @Size(max = 120) String brand,
-            @NotBlank String categorySlug,
-            @NotNull @DecimalMin("0.01") BigDecimal unitPrice,
+            @NotBlank @Size(max = 64) String categorySlug,
+            @NotNull @DecimalMin("0.01") @DecimalMax("9999.99") BigDecimal unitPrice,
             @NotNull @DecimalMin("0.00") @DecimalMax("95.00") BigDecimal discountPercent,
-            @NotBlank String description,
-            @NotBlank String weightVolume,
-            @NotBlank String ingredients,
-            @NotBlank String archetype,
-            @NotBlank String packageColorHex,
-            @NotBlank String accentColorHex,
-            @Min(0) int inventoryQuantity
+            @NotBlank @Size(max = 2000) String description,
+            @NotBlank @Size(max = 64) String weightVolume,
+            @NotBlank @Size(max = 2000) String ingredients,
+            @NotBlank @Pattern(regexp = "^(milk_gable_carton|glass_bottle_tall|beverage_can_sleek|cereal_box_beveled|yogurt_tub_lidded|jar_glass_lidded|standup_pouch|egg_carton_molded|cheese_butter_block|produce_round|produce_bunch|bakery_loaf)$") String archetype,
+            @NotBlank @Pattern(regexp = "^#[0-9a-fA-F]{6}$") String packageColorHex,
+            @NotBlank @Pattern(regexp = "^#[0-9a-fA-F]{6}$") String accentColorHex,
+            @Min(0) @Max(100000) int inventoryQuantity
     ) {}
 
     public record UpdateInventoryRequest(@Min(0) @Max(100000) int quantityOnHand) {}

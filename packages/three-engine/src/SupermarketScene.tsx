@@ -190,7 +190,7 @@ export const SupermarketScene: React.FC<SupermarketSceneProps> = ({
           pickedInstanceIds={pickedInstanceIds}
           hoveredInstance={hoveredInstance}
           locatedPosition={locatedPosition}
-          castShadow={quality.shadows}
+          castShadow={false}
           onHoverInstance={onHoverInstance}
           onClickInstance={onClickInstance}
         />
@@ -221,6 +221,7 @@ export const SupermarketScene: React.FC<SupermarketSceneProps> = ({
         pointerLockEnabled={pointerLockEnabled}
         onPointerLockChange={onPointerLockChange}
         disabled={controlsDisabled}
+        maxDrawDistance={quality.maxDrawDistance}
         teleportTarget={teleportTarget}
         touchStateRef={touchStateRef}
         onPositionUpdate={onPositionUpdate}
@@ -233,7 +234,7 @@ export const SupermarketScene: React.FC<SupermarketSceneProps> = ({
 
       {quality.postProcessing && quality.ambientOcclusion && (
         <EffectComposer multisampling={quality.preset === "ultra" ? 4 : 0}>
-          <N8AO aoRadius={0.65} intensity={1.1} distanceFalloff={0.8} />
+          <N8AO halfRes aoRadius={0.65} intensity={1.05} distanceFalloff={0.8} />
           <Bloom
             mipmapBlur
             luminanceThreshold={0.9}

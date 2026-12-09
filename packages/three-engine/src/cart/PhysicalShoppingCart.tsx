@@ -6,19 +6,13 @@ import type { CartItem } from "@immersive-mart/shared";
 import { packCartItemsDeterministically, type PackedCartSlot } from "./cartPacker";
 import { useArchetypeGeometries } from "../store/InstancedProductShelves";
 import { TROLLEY_FORWARD_OFFSET } from "../collision/collisionWorld";
+import { getSharedTexture } from "../textures/textureCache";
 
 const PackedBasketItem: React.FC<{
   slot: PackedCartSlot;
   geometry: THREE.BufferGeometry;
 }> = ({ slot, geometry }) => {
-  const texture = useMemo(() => {
-    const tex = new THREE.TextureLoader().load(slot.textureUrl);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
-    return tex;
-  }, [slot.textureUrl]);
-
-  useEffect(() => () => texture.dispose(), [texture]);
+  const texture = useMemo(() => getSharedTexture(slot.textureUrl), [slot.textureUrl]);
 
   return (
     <mesh
